@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Simulator Shell</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --text: #ecf0f1;
+        }
+        body { font-family: sans-serif; margin: 0; display: flex; height: 100vh; background: #1a1a1a; color: var(--text); }
+        
+        /* Sidebar */
+        #sidebar { width: 250px; background: var(--primary); padding: 20px; border-right: 1px solid #444; overflow-y: auto; }
+        
+        /* Main Content */
+        #main { flex: 1; display: flex; flex-direction: column; }
+        nav { background: var(--secondary); padding: 10px; display: flex; gap: 10px; }
+        nav button { background: #444; border: none; color: white; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        nav button:hover { background: var(--accent); }
+        
+        .content-area { padding: 20px; flex: 1; overflow-y: auto; }
+        .card { background: #2c3e50; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        
+        input, select { background: #444; color: white; border: 1px solid #666; padding: 5px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <h3>Controls</h3>
+        <label>Character Name</label>
+        <input type="text" placeholder="Enter name...">
+        
+        <label>Level</label>
+        <input type="number" value="1">
+        
+        <hr>
+        <button style="width:100%; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 4px;">Save Build</button>
+    </div>
+
+    <div id="main">
+        <nav>
+            <button onclick="showTab('calc')">Calculator</button>
+            <button onclick="showTab('battle')">Battle</button>
+            <button onclick="showTab('skills')">Skills</button>
+        </nav>
+
+        <div id="calc" class="content-area">
+            <h1>Calculator</h1>
+            <div class="card">
+                <p>Select your items and stats here. (Data to be added by you)</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div><strong>Stats</strong><br>HP: 0<br>ATK: 0<br>DEF: 0</div>
+                    <div><strong>Gear</strong><br>Slot 1: Empty<br>Slot 2: Empty</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="battle" class="content-area" style="display:none;">
+            <h1>Battle Simulator</h1>
+            <p>Battle results will appear here once logic is added.</p>
+        </div>
+
+        <div id="skills" class="content-area" style="display:none;">
+            <h1>Skill Planner</h1>
+            <p>Configure your skill tree here.</p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.content-area').forEach(div => div.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
